@@ -1,0 +1,26 @@
+SYNTHETIC TRAINING POLICY — NOT A REAL BANK POLICY
+
+1. High-risk transaction handling
+A transaction flagged HIGH by the fraud scoring service must be referred for investigation.
+The investigation assistant may gather evidence and recommend escalation. It must not freeze,
+debit, reverse, or otherwise change an account.
+
+2. Unusual amount
+Compare the transaction amount with the customer's historical average. A large deviation is
+a signal for review, not proof of fraud.
+
+3. Geographic anomaly
+A transaction from a location different from the customer's normal location is a signal for
+review. Location mismatch alone must not be treated as proof of fraud.
+
+4. Human review
+Any HIGH risk case must be referred to an authorized human reviewer. The reviewer makes the
+final decision under the institution's approved procedures.
+
+5. Customer privacy
+Only use the minimum synthetic customer and transaction fields needed for the investigation.
+Do not reveal full account numbers, passwords, PINs, CVVs, or authentication secrets.
+
+6. Evidence quality
+The report must distinguish observed facts from model estimates and recommendations.
+Never invent missing transaction history or policy text.

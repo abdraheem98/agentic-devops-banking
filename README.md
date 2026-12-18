@@ -1,30 +1,60 @@
-# Agentic DevOps — Banking Fraud Application
+# Agentic DevOps + Banking Fraud Investigation Demo
 
-Local multi-agent classroom demo. Specialist agents use Ollama to interpret evidence. Python tools perform fixed, allowlisted operations; the LLM never executes shell commands. Deployment requires explicit `--approve`.
+This repository combines two related projects:
 
-## Prerequisites
-- Docker Desktop running (Compose v2)
-- Python 3.11
-- Ollama installed and running
+1. **Banking Fraud Investigation** (`banking-app/`): a Streamlit dashboard, FastAPI service, synthetic transaction dataset, and ML-based fraud-risk demonstration.
+2. **Agentic DevOps Platform** (`agents/`, `workflows/`, `tools/`): a multi-specialist orchestration demo that inspects, checks, builds, deploys, and monitors the banking application using controlled Python tools.
 
-## Ollama
-```powershell
-ollama pull llama3.2:3b
-ollama list
+The banking application is the workload. The Agentic DevOps platform is the deployment assistant.
+
+## Architecture
+
+- `banking-app/`: application source, data, model, API, and Dockerfiles.
+- `agents/`: LLM client and specialist-agent prompts/logic. The supplied client currently targets local Ollama.
+- `workflows/`: deterministic orchestration of specialist reviews and deployment stages.
+- `tools/`: fixed, allowlisted project operations. The LLM does not receive unrestricted shell access.
+- `policies/`: deployment policy configuration.
+- `docker-compose.yml`: runs the Streamlit dashboard and FastAPI service.
+
+## Local prerequisites
+
+- Python 3.11+
+- Docker Engine/Desktop with Docker Compose
+- Ollama only if you want LLM-backed specialist commentary (see below)
+
+## Run the banking application with Docker
+
+From the repository root:
+
+```bash
+docker compose up -d --build
+docker compose ps
 ```
-Ollama API default: http://localhost:11434. Set `OLLAMA_MODEL` if you use another downloaded model.
 
-## Python setup (PowerShell)
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
+- Streamlit: http://localhost:8501
+- FastAPI docs: http://localhost:8000/docs
+- API health: http://localhost:8000/health
+
+Stop it with:
+
+```bash
+docker compose down
+```
+
+## Run the Agentic DevOps workflow
+
+Create a Python 3.11 virtual environment and install the root requirements:
+
+```bash
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Run workflow
-Ensure Docker Desktop and Ollama are running, then:
-```powershell
+Then run:
+
+```bash
 python cli.py inspect
 python cli.py preflight
 python cli.py build
@@ -32,10 +62,17 @@ python cli.py deploy --approve
 python cli.py status
 python cli.py health
 ```
-Open dashboard http://localhost:8501, API docs http://localhost:8000/docs. Stop with `python cli.py stop`.
 
-## Agents
-Orchestrator coordinates Code Analysis, Testing, Security, Build, Deployment and Monitoring agents. Their reviews are LLM-generated from evidence. Tools execute fixed operations: file checks, Python compile checks, optional Trivy/pip-audit, Docker build/Compose, and fixed localhost health checks. Trace output is written to `agent_traces.jsonl`.
+`deploy --approve` is an explicit human approval gate. `python cli.py stop` stops the Compose deployment.
 
-## Limitations and safety
-Testing currently means Python compilation checks, not comprehensive pytest coverage. Missing scanners are reported unavailable, not clean. Security results are advisory in this demo. The orchestrator and stage gates are deterministic; LLM agents interpret evidence, they do not autonomously decide or run arbitrary commands. This is not production-ready and must never connect to live banking systems. Production needs least privilege, authenticated CI/CD, signed images, SBOM, mandatory security gates, secrets management, audit retention, tested rollback, and human approvals.
+## LLM configuration
+
+The current specialist-agent client is Ollama-specific. Install/run Ollama and pull a model such as `llama3.2:3b`, then configure `OLLAMA_MODEL` if needed. Without Ollama, the deployment tooling can still be demonstrated, but specialist commentary will use its fallback behavior. A Bedrock integration is a separate change and is not included in this ZIP.
+
+## Important demo limitations
+
+- The workflow uses a deterministic stage sequence; agents interpret evidence rather than independently controlling arbitrary infrastructure actions.
+- Testing currently includes Python compilation checks, not a comprehensive automated test suite.
+- Security scans are advisory and require Trivy and pip-audit to be installed; a missing scanner is not a clean scan.
+- Banking data and policy are synthetic. This is an educational demonstration, not a production banking fraud system.
+- Do not expose the demo publicly or use real customer data. Restrict network access and use least-privilege credentials.

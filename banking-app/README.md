@@ -65,7 +65,8 @@ Click **Run fraud prediction + investigate**. Show the model score, the agent's 
 tool calls, retrieved policy excerpt, report, and simulated human-review control.
 
 The score is model-generated and can vary slightly with package/runtime versions. It is
-not hardcoded to 94%.
+not hardcoded to 94%. The demo risk bands use illustrative thresholds (HIGH >= 0.30,
+MEDIUM >= 0.15) to make the workflow easy to demonstrate; these are not banking thresholds.
 
 ## Optional REST API
 

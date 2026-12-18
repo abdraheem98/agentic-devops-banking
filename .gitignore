@@ -1,5 +1,13 @@
 .venv/
+venv/
 __pycache__/
-*.pyc
-agent_traces.jsonl
+*.py[cod]
 .env
+.env.*
+!.env.example
+*.pem
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+agent_traces.jsonl
+.DS_Store
