@@ -1,0 +1,4 @@
+allowed_actions: [inspect, test, security_scan, build, deploy, health_check]
+require_human_approval_for: [deploy]
+allowed_services: [banking-dashboard, banking-api]
+allow_arbitrary_shell: false

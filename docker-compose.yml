@@ -1,0 +1,15 @@
+services:
+  banking-dashboard:
+    build:
+      context: ./banking-app
+      dockerfile: Dockerfile
+    image: banking-fraud-demo:local
+    ports: ["8501:8501"]
+    restart: unless-stopped
+  banking-api:
+    build:
+      context: ./banking-app
+      dockerfile: Dockerfile.api
+    image: banking-fraud-api:local
+    ports: ["8000:8000"]
+    restart: unless-stopped
